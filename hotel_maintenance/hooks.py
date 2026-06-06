@@ -27,10 +27,12 @@ app_license = "mit"
 # include js, css files in header of desk.html
 # app_include_css = "/assets/hotel_maintenance/css/hotel_maintenance.css"
 # app_include_js = "/assets/hotel_maintenance/js/hotel_maintenance.js"
+# app_include_js = "/assets/hotel_maintenance/js/custom_login_injector.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/hotel_maintenance/css/hotel_maintenance.css"
 # web_include_js = "/assets/hotel_maintenance/js/hotel_maintenance.js"
+web_include_js = "/assets/hotel_maintenance/js/custom_login_injector.js"
 
 # include custom scss in every website theme (without file extension ".scss")
 # website_theme_scss = "hotel_maintenance/public/scss/website"
@@ -144,6 +146,11 @@ app_license = "mit"
 # 		"on_trash": "method"
 # 	}
 # }
+doc_events = {
+    "Maintenance Work Order": {
+        "on_update": "hotel_maintenance.hotel_maintenance.issue_resolution.calculate_issue_resolution_time"
+    }
+}
 
 # Scheduled Tasks
 # ---------------
@@ -165,6 +172,11 @@ app_license = "mit"
 # 		"hotel_maintenance.tasks.monthly"
 # 	],
 # }
+scheduler_events = {
+    "daily": [
+        "hotel_maintenance.hotel_maintenance.cron_job.auto_escalate_overdue_work_orders"
+    ]
+}
 
 # Testing
 # -------
@@ -247,3 +259,23 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+fixtures = [
+    {
+        "dt": "Role",
+        "filters": [
+            ["name", "in", ["Hotel GM", "Senior General Manager", "Director", "Maintenance Employee", "Inspection Team"]]
+        ]
+    },
+    {
+        "dt": "Custom DocPerm",
+        "filters": [
+            ["role", "in", ["Hotel GM", "Senior General Manager", "Director", "Maintenance Employee"]]
+        ]
+    }
+    # {
+    #     "dt": "Workspace",
+    #     "filters": [
+    #         ["title", "in", ["Home", "Public"]]
+    #     ]
+    # }
+]

@@ -1,7 +1,12 @@
 ### Hotel Maintenance
 
-For managing hotel maintenance
+An automated hotel maintenance tracking and service-level agreement (SLA) escalation app built on the Frappe Framework.
 
+## Features
+- [cite_start]Core infrastructure tracking (Properties, Buildings, Rooms, and Room Assets)[cite: 5, 6, 7, 8].
+- [cite_start]Auto-escalation of overdue maintenance tasks via scheduled background cron jobs[cite: 31].
+- [cite_start]Real-time Director and Property General Manager analytical dashboard views[cite: 21, 25].
+- [cite_start]SLA performance evaluation, penalty point accumulation, and automated executive alerts[cite: 14, 15, 16, 43].
 ### Installation
 
 You can install this app using the [bench](https://github.com/frappe/bench) CLI:

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Maintenance Management System - Login</title>
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body, html {
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Fullscreen background overlay wrapper */
+        .login-container {
+            height: 100%;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Replace the URL below with your preferred hotel stock background image */
+            background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), 
+                        url('https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1920') no-repeat center center;
+            background-size: cover;
+            padding: 20px;
+        }
+
+        /* Glassmorphism stylized login input card box */
+        .login-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .login-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .login-subtitle {
+            font-size: 14px;
+            color: #718096;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 6px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            font-size: 15px;
+            color: #2d3748;
+            transition: all 0.2s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.15);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: #2b6cb0;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover {
+            background: #2c5282;
+        }
+
+        /* Error alert message toast inside the card */
+        .login-error {
+            background: #fed7d7;
+            color: #c53030;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            display: none;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-title">Hotel Maintenance</div>
+            <div class="login-subtitle">Management System</div>
+
+            <div class="login-error" id="error-box"></div>
+
+            <form id="login-form" onsubmit="return handle_login(event)">
+                <div class="form-group">
+                    <label class="form-label" for="usr">Email or Username</label>
+                    <input class="form-input" type="text" id="usr" name="usr" placeholder="admin@hotel.com" required autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="pwd">Password</label>
+                    <input class="form-input" type="password" id="pwd" name="pwd" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+
+                <button class="btn-login" type="submit" id="btn-submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function handle_login(e) {
+            e.preventDefault();
+            
+            const errorBox = document.getElementById('error-box');
+            const btnSubmit = document.getElementById('btn-submit');
+            
+            errorBox.style.display = 'none';
+            btnSubmit.innerText = 'Verifying...';
+            btnSubmit.disabled = true;
+
+            // Collect exact form input fields
+            const usr = document.getElementById('usr').value;
+            const pwd = document.getElementById('pwd').value;
+
+            // Make a direct XHR payload ping back to Frappe's unified native auth API endpoint
+            fetch('/api/method/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({ usr: usr, pwd: pwd })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.message && data.message === "Logged In") {
+                    // Auth match verified, kick-start window redirection straight into the desk dashboard
+                    window.location.href = '/desk';
+                } else {
+                    throw new Error('Invalid login credentials provided.');
+                }
+            })
+            .catch(err => {
+                btnSubmit.innerText = 'Login';
+                btnSubmit.disabled = false;
+                errorBox.innerText = 'Authentication Failed: Invalid username or password.';
+                errorBox.style.display = 'block';
+            });
+
+            return false;
+        }
+    </script>
+</body>
+</html>

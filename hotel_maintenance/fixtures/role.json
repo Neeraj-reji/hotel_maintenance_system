@@ -1,0 +1,67 @@
+[
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Role",
+  "home_page": null,
+  "is_custom": 0,
+  "modified": "2026-06-06 13:08:18.926084",
+  "name": "Hotel GM",
+  "restrict_to_domain": null,
+  "role_name": "Hotel GM",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Role",
+  "home_page": null,
+  "is_custom": 0,
+  "modified": "2026-06-06 13:08:33.070126",
+  "name": "Senior General Manager",
+  "restrict_to_domain": null,
+  "role_name": "Senior General Manager",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Role",
+  "home_page": null,
+  "is_custom": 0,
+  "modified": "2026-06-06 13:08:47.598754",
+  "name": "Director",
+  "restrict_to_domain": null,
+  "role_name": "Director",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Role",
+  "home_page": null,
+  "is_custom": 0,
+  "modified": "2026-06-06 13:09:00.283442",
+  "name": "Maintenance Employee",
+  "restrict_to_domain": null,
+  "role_name": "Maintenance Employee",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Role",
+  "home_page": null,
+  "is_custom": 0,
+  "modified": "2026-06-06 13:09:11.668490",
+  "name": "Inspection Team",
+  "restrict_to_domain": null,
+  "role_name": "Inspection Team",
+  "two_factor_auth": 0
+ }
+]
