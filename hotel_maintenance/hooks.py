@@ -271,11 +271,11 @@ fixtures = [
         "filters": [
             ["role", "in", ["Hotel GM", "Senior General Manager", "Director", "Maintenance Employee"]]
         ]
-    }
+    },
     # {
-    #     "dt": "Workspace",
+    #     "dt": "Custom Workspace",
     #     "filters": [
-    #         ["title", "in", ["Home", "Public"]]
+    #         ["workspace", "=", "User"]
     #     ]
     # }
 ]
